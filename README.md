@@ -1,5 +1,11 @@
 # Lari Balok CV
 
+A referee assistant for lari balok, a traditional Indonesian block-walking race: it uses pose estimation to flag ground contact, time the finish and save evidence clips.
+
+<p align="center"><img src="docs/preview.gif" alt="Dashboard tracking two players on their blocks, flagging a foot that touches the ground, ranking the finish and opening the evidence clip for review" width="860"></p>
+
+*The clip uses computer-rendered players, not a real race. The pose detection, the violation and the ranking are real output of the app (`yolo11n-pose`), with the recording sped up.*
+
 Prototipe **wasit bantu berbasis computer vision** untuk olahraga tradisional lari balok
 (Tugas Besar FK2052 Olahraga Tradisional, Kelompok 19).
 
