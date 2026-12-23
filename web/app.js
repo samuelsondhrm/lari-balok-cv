@@ -153,7 +153,8 @@ function scheduleCountdown() {
 function renderPodium() {
   const r = S.race, pod = $("#podium");
   const active = r ? r.lanes.filter((l) => !["kosong", "siap"].includes(l.status)) : [];
-  const settled = active.length > 0 && active.every((l) => ["finis", "gugur", "dnf"].includes(l.status));
+  // every valid player has finished; with all of them GUGUR there is no winner yet, so wait for the race to end
+  const settled = active.some((l) => l.status === "finis") && active.every((l) => ["finis", "gugur"].includes(l.status));
   const show = r && (r.state === "selesai" || (r.state === "berlaga" && settled)) && active.length > 0 && podiumClosedFor !== S.race_id;
   pod.hidden = !show;
   if (!show) return;
